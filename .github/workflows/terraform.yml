@@ -1,0 +1,39 @@
+# Checks the Terraform code every time it changes on GitHub.
+# It never touches AWS: no keys are stored on GitHub.
+name: terraform-checks
+
+on:
+  push:
+    paths:
+      - "aws-server/**"
+      - ".github/workflows/terraform.yml"
+  pull_request:
+    paths:
+      - "aws-server/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aws-server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive -diff
+
+      - name: Download the AWS plugin (no AWS login needed)
+        run: terraform init -backend=false -input=false
+
+      - name: Check the code is valid
+        run: terraform validate
+
+      - name: Check the startup script
+        run: bash -n user_data.sh

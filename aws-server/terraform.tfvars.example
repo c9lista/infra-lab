@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# terraform.tfvars is in .gitignore, so it never goes to GitHub.
+
+my_ip_cidr  = "203.0.113.10/32" # your IP from https://checkip.amazonaws.com, plus /32
+alert_email = "you@example.com"

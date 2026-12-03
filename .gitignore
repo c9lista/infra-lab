@@ -1,0 +1,13 @@
+# Terraform working files and state (state can hold secrets: never upload it)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
+*.auto.tfvars
+
+# Keys
+*.pem
+id_*
+
+.DS_Store
